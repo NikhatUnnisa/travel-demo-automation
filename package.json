@@ -1,0 +1,29 @@
+{
+  "name": "travel-demo-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript tests for two travel practice sites",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "test:smoke": "playwright test --project=api --project=chromium --grep @smoke",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "report:allure": "allure generate allure-results -o allure-report --clean",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium firefox webkit",
+    "test:login": "playwright test tests/ui/login.spec.ts --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "18.0.10",
+    "typescript": "7.1.2"
+  }
+}
